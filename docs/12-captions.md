@@ -72,7 +72,7 @@ Styles are set per state on top of a base style:
 
 | Base | Per state (`upcoming*`, `active*`, `spoken*`) |
 |------|-----------------------------------------------|
-| `fontFamily`, `fontSize`, `fontWeight`, `textTransform`, `lineHeight`, `strokeColor`, `strokeWidth`, `shadow`, `box` (background, padding, radius) | `Color`, `BackgroundColor`, `Scale`, `Opacity` |
+| `fontFamily`, `fontSize`, `fontWeight`, `textTransform`, `lineHeight`, `strokeColor`, `strokeWidth`, `shadow`, `background` (color, padding, radius) | `Color`, `BackgroundColor`, `Scale`, `Opacity` |
 
 Example: `activeColor`, `upcomingOpacity`, `activeScale`. Emphasis words use
 `emphasisColor` / `emphasisScale`.

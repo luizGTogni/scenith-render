@@ -81,7 +81,6 @@ The ADR number is assigned when it is written.
 
 | Task | Decision |
 |------|----------|
-| P1-02 | Text layout model for the `text` clip type. |
 | P2-01 | Color pipeline and output pixel format. |
 | P2-02 | Minimum FFmpeg version and capability detection. |
 | P2-03 | Frame capture method (spike + ADR). |
@@ -108,3 +107,4 @@ The ADR number is assigned when it is written.
 | [0010](../decisions/0010-own-api-vocabulary.md) Own vocabulary | P0-11, Definition of Done, P6-02 |
 | [0011](../decisions/0011-error-model-and-shared-package.md) Error model and shared package | P0-13, P1-14 (first real user), P6-04 |
 | [0012](../decisions/0012-scene-versioning-and-migration.md) Scene versioning and migration | P1-01, P1-03, P1-06, P6-06 |
+| [0013](../decisions/0013-text-clip-layout-model.md) Text clip layout model | P1-02, P1-19 |

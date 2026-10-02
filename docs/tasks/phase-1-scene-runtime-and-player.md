@@ -11,7 +11,7 @@ validate/normalize round trip unchanged.
 |----|-------|------|------|------------|--------|
 | **Decisions** |||||
 | P1-01 | ADR: scene versioning and migration policy | adr | S | — | done |
-| P1-02 | ADR: text layout model | adr | S | — | todo |
+| P1-02 | ADR: text layout model | adr | S | — | done |
 | **Data model** — `@scenith-render/schema` |||||
 | P1-03 | Scene types and Zod schemas | feat | M | P0-13, P1-01 | todo |
 | P1-04 | Animation, keyframe and easing schemas | feat | S | P1-03 | todo |
@@ -77,7 +77,29 @@ validate/normalize round trip unchanged.
 - **Type:** adr · **Size:** S
 - **Refs:** [08](../08-scene-schema.md#concepts), [02 — units](../02-core-concepts.md#units)
 - **Decide:** the `text` clip props: box (width, alignment, anchor), wrapping, auto-fit to box, line height, letter spacing, stroke, shadow, background box; what "position" anchors to; how font size scales with normalized units.
-- **Done when:** [ ] ADR accepted; props listed in [08](../08-scene-schema.md).
+- **Done when:** [x] ADR accepted; props listed in [08](../08-scene-schema.md).
+  - **Decided:** [ADR 0013](../decisions/0013-text-clip-layout-model.md) —
+    full `TextProps` (typography + box) listed in
+    [08 — Text layout](../08-scene-schema.md#text-layout). `anchor` (a 3×3
+    grid) places the box at `position`; `align` separately controls
+    in-box line alignment; `width` is normalized 0–1 like `position`,
+    matching captions' existing `maxWidth`. Typography metrics (`fontSize`,
+    `letterSpacing`, `strokeWidth`, shadow) stay plain pixels — no
+    normalized form — since there's no non-arbitrary axis to normalize a
+    font size against, and the docs already show `fontSize: 96` /
+    `fontSize: 72` as pixels. `fit: "shrink"` auto-reduces `fontSize` (down
+    to half its authored value) to fit `width`/`maxLines`; still
+    overflowing reports the non-fatal `SCENITH_W_TEXT_OVERFLOW`
+    ([ADR 0011](../decisions/0011-error-model-and-shared-package.md)),
+    never a hard error.
+  - Shares one typography vocabulary with captions
+    ([12](../12-captions.md#word-states-and-styling)): renamed captions'
+    background-pill style field from `box` to `background` so it doesn't
+    collide with `text`'s own layout box.
+  - [02 — units](../02-core-concepts.md#units) updated with the
+    typography-is-always-pixels exception.
+  - Implementing `TextProps` as an actual Zod schema and a React component
+    is P1-19, not this ADR.
 
 ## Data model
 

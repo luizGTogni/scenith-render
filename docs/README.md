@@ -43,6 +43,7 @@ new record that supersedes the old one.
 | [0010](decisions/0010-own-api-vocabulary.md) | Own API vocabulary | Accepted |
 | [0011](decisions/0011-error-model-and-shared-package.md) | Error model and a shared isomorphic package | Accepted |
 | [0012](decisions/0012-scene-versioning-and-migration.md) | Scene versioning and migration policy | Accepted |
+| [0013](decisions/0013-text-clip-layout-model.md) | Text clip layout model | Accepted |
 
 ## Conventions
 

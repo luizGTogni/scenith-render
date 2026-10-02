@@ -95,6 +95,50 @@ duration).
 The `captions` clip type takes word timings and renders word-by-word
 animated captions. See [12 — Captions](12-captions.md).
 
+### Text layout
+
+```ts
+interface TextProps {
+  text: string;
+
+  // Typography — always pixels, never normalized (see 02 — units)
+  fontFamily?: string;                        // default: a built-in fallback font
+  fontSize?: number;                          // default: 48
+  fontWeight?: number;                        // 100–900, default: 400
+  color?: string;                             // default: "#fff"
+  lineHeight?: number;                        // unitless multiplier of fontSize, default: 1.2
+  letterSpacing?: number;                     // default: 0
+  strokeColor?: string;
+  strokeWidth?: number;                       // default: 0 (no stroke)
+  shadow?: { color: string; blur: number; offsetX: number; offsetY: number };
+  background?: { color: string; padding: number; radius: number };
+
+  // Box and placement — normalized 0–1 (pixels opt-in), same rule as position
+  position?: { x: number; y: number; unit?: "normalized" | "px" }; // default: { x: 0.5, y: 0.5 }
+  anchor?: Anchor;                            // default: "center"
+  align?: "left" | "center" | "right";        // default: "center"
+  width?: number;                             // default: 0.8
+  maxLines?: number;                          // default: unlimited
+  fit?: "overflow" | "shrink";                // default: "overflow"
+}
+
+type Anchor =
+  | "top-left" | "top-center" | "top-right"
+  | "center-left" | "center" | "center-right"
+  | "bottom-left" | "bottom-center" | "bottom-right";
+```
+
+`anchor` is which point of the text box sits at `position`; `width` then
+extends from `position.x` toward the side the anchor leaves open (e.g. a
+`*-left` anchor grows the box rightward). `align` is independent: it sets
+how wrapped lines align *inside* the box. `fit: "shrink"` reduces
+`fontSize` (down to half its authored value) until the text fits `width`
+and `maxLines`; if it still doesn't fit, it overflows and reports the
+non-fatal `SCENITH_W_TEXT_OVERFLOW` warning. See
+[ADR 0013](decisions/0013-text-clip-layout-model.md) for the full
+reasoning, including why typography stays in pixels while the box stays
+normalized.
+
 ## Metadata
 
 Every **scene, track, clip and asset** accepts an optional `metadata`

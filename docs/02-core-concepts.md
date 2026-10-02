@@ -25,6 +25,11 @@ result.
 | Positions and sizes in scenes | Normalized 0–1 (pixels opt-in) |
 | Media metadata (`probeMedia`) | Seconds |
 
+Typographic metrics (`fontSize`, `letterSpacing`, `strokeWidth`, shadow
+offsets/blur) are an exception: always pixels in the composition's own
+resolution, never normalized — see
+[ADR 0013](decisions/0013-text-clip-layout-model.md#units-typography-stays-in-pixels).
+
 ## The scene
 
 A **scene** is a JSON document that fully describes a video. It is the main
