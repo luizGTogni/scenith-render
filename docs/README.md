@@ -41,6 +41,7 @@ new record that supersedes the old one.
 | [0008](decisions/0008-ffmpeg-not-bundled.md) | FFmpeg is required but never bundled | Accepted |
 | [0009](decisions/0009-scene-first.md) | Scene first, code to extend | Accepted |
 | [0010](decisions/0010-own-api-vocabulary.md) | Own API vocabulary | Accepted |
+| [0011](decisions/0011-error-model-and-shared-package.md) | Error model and a shared isomorphic package | Accepted |
 
 ## Conventions
 

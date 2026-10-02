@@ -183,16 +183,49 @@ export default defineConfig({
 });
 ```
 
-## Errors
+## Errors and warnings
+
+Defined in `@scenith-render/shared` — the one package every other package
+may depend on without risk of a dependency cycle
+(see [ADR 0011](decisions/0011-error-model-and-shared-package.md)).
 
 ```ts
 class ScenithError extends Error {
   code: `SCENITH_E_${string}`;   // e.g. SCENITH_E_HOLD_TIMEOUT
-  hint?: string;               // how to fix it
-  frame?: number;              // frame where it happened
-  path?: string;               // scene path, e.g. "tracks[1].clips[3]"
+  hint?: string;                // how to fix it
+  frame?: number;               // frame where it happened
+  path?: string;                // scene path, e.g. "tracks[1].clips[3]"
+  cause?: unknown;
+}
+
+interface ScenithWarning {       // non-fatal; never thrown
+  code: `SCENITH_W_${string}`;   // e.g. SCENITH_W_CAPTION_OUT_OF_RANGE
+  message: string;
+  hint?: string;
+  frame?: number;
+  path?: string;
 }
 ```
 
-Error codes are documented and stable so editors and AI layers can react to
-specific codes.
+Every code follows `SCENITH_E_<AREA>_<NAME>` (errors) or
+`SCENITH_W_<AREA>_<NAME>` (warnings) and is declared once, next to the code
+that raises it, with `defineError` / `defineWarning`:
+
+```ts
+const HOLD_TIMEOUT = defineError({
+  area: "HOLD",
+  name: "TIMEOUT",
+  summary: "A hold was not released before the frame's timeout.",
+  hint: "Check the component that called useHold() and make sure release() always runs.",
+});
+
+throw new ScenithError(HOLD_TIMEOUT, { frame: 12, path: "tracks[0].clips[2]" });
+```
+
+Both helpers register into a catalog read back with
+`describeErrorCatalog()` / `describeWarningCatalog()` — this is what
+[P6-04](tasks/phase-6-release.md#p6-04--error-code-catalog-page) generates
+the error reference page from. Error codes are documented and stable so
+editors and AI layers can react to specific codes; warnings never stop an
+operation and are reported through the structured-log channel
+([03](03-architecture.md)) or an `onWarning`-style callback, never thrown.

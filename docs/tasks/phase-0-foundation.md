@@ -20,7 +20,7 @@ forbidden imports; license check blocks non-allowed dependencies.
 | P0-10 | Playground app | infra | S | P0-04 | done |
 | P0-11 | CONTRIBUTING and PR template | docs | S | — | done |
 | P0-12 | Reserve npm scope and check trademark | infra | S | — | done |
-| P0-13 | ADR: error model and shared isomorphic code | adr | S | — | todo |
+| P0-13 | ADR: error model and shared isomorphic code | adr | S | — | done |
 
 ---
 
@@ -378,11 +378,32 @@ forbidden imports; license check blocks non-allowed dependencies.
 ### P0-13 · ADR: error model and shared isomorphic code
 - **Type:** adr · **Package:** — · **Size:** S
 - **Depends on:** —
-- **Refs:** [09 — errors](../09-api-design.md#errors), [04](../04-packages.md)
+- **Refs:** [09 — errors](../09-api-design.md#errors-and-warnings), [04](../04-packages.md)
 - **Why now:** `ScenithError` is needed by `schema` (anywhere), `core` (browser) and `renderer` (Node). The docs do not say where it lives.
 - **Decide:**
   - Where shared isomorphic code lives: inside `@scenith-render/schema` root, or a new small `@scenith-render/shared` package.
   - `ScenithError` shape, code naming (`SCENITH_E_<AREA>_<NAME>`), warnings vs errors.
   - Where the error code catalog is defined so docs can be generated from it.
 - **Done when:**
-  - [ ] ADR accepted; [04](../04-packages.md) and [09](../09-api-design.md) updated.
+  - [x] ADR accepted; [04](../04-packages.md) and [09](../09-api-design.md) updated.
+  - **Decided:** [ADR 0011](../decisions/0011-error-model-and-shared-package.md) —
+    a new, dependency-free `@scenith-render/shared` package (not
+    `@scenith-render/schema`, which would have created a `core` ↔ `schema`
+    cycle: `schema/react` already depends on `core`). It holds
+    `ScenithError` (fatal, thrown), the distinct non-thrown `ScenithWarning`
+    shape, and `defineError`/`defineWarning` helpers that register codes
+    into a catalog (`describeErrorCatalog()` /
+    `describeWarningCatalog()`) read by
+    [P6-04](phase-6-release.md#p6-04--error-code-catalog-page). Codes stay
+    declared next to the code that raises them (`SCENITH_E_<AREA>_<NAME>` /
+    `SCENITH_W_<AREA>_<NAME>`), not centralized in `shared` itself.
+  - [04](../04-packages.md) updated: repository layout, dependency graph,
+    environment-boundaries table and a new `@scenith-render/shared`
+    responsibilities section, plus `core`'s dependency line.
+  - [09](../09-api-design.md) updated: the Errors section now covers both
+    `ScenithError` and `ScenithWarning`, the `defineError`/`defineWarning`
+    idiom, and the catalog.
+  - Scaffolding the actual `packages/shared` package (tsconfig, tsup,
+    lint, workspace entry) is implementation, not part of this ADR task —
+    it lands with whichever Phase 1 task first needs to throw a
+    `ScenithError` (earliest candidate: P1-14, Holds).

@@ -81,7 +81,6 @@ The ADR number is assigned when it is written.
 
 | Task | Decision |
 |------|----------|
-| P0-13 | Error model and where isomorphic shared code lives. |
 | P1-01 | Scene versioning and migration policy. |
 | P1-02 | Text layout model for the `text` clip type. |
 | P2-01 | Color pipeline and output pixel format. |
@@ -108,3 +107,4 @@ The ADR number is assigned when it is written.
 | [0008](../decisions/0008-ffmpeg-not-bundled.md) FFmpeg not bundled | P2-02, P2-08, P2-20 |
 | [0009](../decisions/0009-scene-first.md) Scene first | Phase order; P2-09, P2-11, P5-22 |
 | [0010](../decisions/0010-own-api-vocabulary.md) Own vocabulary | P0-11, Definition of Done, P6-02 |
+| [0011](../decisions/0011-error-model-and-shared-package.md) Error model and shared package | P0-13, P1-14 (first real user), P6-04 |

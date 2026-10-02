@@ -8,6 +8,7 @@ Scenith is a pnpm + Turborepo monorepo (see [ADR 0002](decisions/0002-monorepo-t
 scenith-render/
 ├── tooling/            shared, unpublished config (tsconfig, tsup presets)
 ├── packages/
+│   ├── shared/        @scenith-render/shared      ScenithError/Warning, error catalog
 │   ├── core/          @scenith-render/core        timeline, hooks, keyframes, holds
 │   ├── schema/        @scenith-render/schema      scene format, validation, patches, SceneView
 │   ├── media/         @scenith-render/media       <Video>, <Audio>, <Image>, <Gif>, fonts
@@ -34,20 +35,28 @@ scenith-render/
 Arrows mean "depends on". No cycles are allowed.
 
 ```
+shared                                             (no internal dependencies)
 media ───────┐
-captions ────┼──► core
+captions ────┼──► core, shared
 transitions ─┘
-schema ──► core, media, captions, transitions     (React parts only, see below)
+core ──► shared
+schema ──► core, media, captions, transitions, shared  (React parts only, see below)
 player ──► core                                    (schema as optional peer)
-bundler                                            (builds user code)
-renderer ──► schema (validation), bundler
+bundler ──► shared
+renderer ──► schema (validation), bundler, shared
 cli ──► renderer
 ```
+
+`shared` depends on nothing else in the workspace, so every other package
+may depend on it without risk of a cycle. See
+[ADR 0011](decisions/0011-error-model-and-shared-package.md) for why it
+exists and why `ScenithError` could not simply live in `schema`.
 
 ### Environment boundaries
 
 | Package / entry | Runs in |
 |-----------------|---------|
+| `@scenith-render/shared` | **Anywhere** — `ScenithError`/`ScenithWarning`, the error catalog. No React, no DOM, no Node APIs. |
 | `@scenith-render/schema` (root entry) | **Anywhere** — types, validation, patches, JSON Schema. No React, no DOM. |
 | `@scenith-render/schema/react` | Browser — `SceneView` and built-in clip types. |
 | `core`, `media`, `captions`, `transitions`, `player` | Browser. |
@@ -58,6 +67,13 @@ enforce this.
 
 ## Package responsibilities
 
+### `@scenith-render/shared`
+- `ScenithError`, `ScenithWarning`, `defineError`, `defineWarning`,
+  `describeErrorCatalog()`.
+- No other package may depend on it the other way; see
+  [ADR 0011](decisions/0011-error-model-and-shared-package.md).
+- **Dependencies:** none.
+
 ### `@scenith-render/core`
 - Timeline: `Clip`, `Track`, `Repeat`, `FreezeFrame`, `Layer`.
 - Hooks: `useFrame`, `useGlobalFrame`, `useComposition`, `useClip`,
@@ -65,7 +81,7 @@ enforce this.
 - Animation: `animate`, easings, `random`, `seconds`.
 - Project definition: `defineProject`, `defineComposition`.
 - Frame driver contract, page bridge (browser side), asset usage registry.
-- **Dependencies:** `react` (peer) only.
+- **Dependencies:** `react` (peer), `@scenith-render/shared`.
 
 ### `@scenith-render/schema`
 - Scene types and Zod schemas; `validateScene`, `normalizeScene`,
