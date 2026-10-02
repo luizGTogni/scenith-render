@@ -32,6 +32,7 @@
 | **Project bundle** | Runtime built by `@scenith-render/bundler` that includes a project's custom clip types. |
 | **Registry** | Set of custom clip types available to scenes. |
 | **Scene** | A JSON document describing a full video; Scenith's primary input. |
+| **Scene version** | The scene's own `version` field (a plain incrementing integer), independent of the `@scenith-render/*` package version; upgraded by `migrateScene`. |
 | **Standard runtime** | Prebuilt runtime with all built-in clip types, shipped in `@scenith-render/renderer`. |
 | **Track** | A layer in a scene that holds clips; later tracks draw on top. |
 | **Visual slice** | The canonical JSON of the visual clips visible in a chunk; part of the chunk key. |

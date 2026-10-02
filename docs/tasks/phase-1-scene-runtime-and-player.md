@@ -10,7 +10,7 @@ validate/normalize round trip unchanged.
 | ID | Title | Type | Size | Depends on | Status |
 |----|-------|------|------|------------|--------|
 | **Decisions** |||||
-| P1-01 | ADR: scene versioning and migration policy | adr | S | — | todo |
+| P1-01 | ADR: scene versioning and migration policy | adr | S | — | done |
 | P1-02 | ADR: text layout model | adr | S | — | todo |
 | **Data model** — `@scenith-render/schema` |||||
 | P1-03 | Scene types and Zod schemas | feat | M | P0-13, P1-01 | todo |
@@ -50,7 +50,28 @@ validate/normalize round trip unchanged.
 - **Type:** adr · **Size:** S
 - **Refs:** [08](../08-scene-schema.md), [ADR 0005](../decisions/0005-json-scene-schema.md)
 - **Decide:** format of `version`; which changes are compatible (new optional field) vs breaking (rename, semantics); how migrations are chained; how long old versions are accepted; relation between scene version and package version.
-- **Done when:** [ ] ADR accepted; [08](../08-scene-schema.md) links to it.
+- **Done when:** [x] ADR accepted; [08](../08-scene-schema.md) links to it.
+  - **Decided:** [ADR 0012](../decisions/0012-scene-versioning-and-migration.md) —
+    `version` is a plain incrementing integer as a string (`"1"`, `"2"`,
+    not semver). A change is breaking (new version + a `migrate_vN_to_vN+1`
+    step) only if some existing, valid scene would change meaning or stop
+    validating; purely additive changes (new optional field, new clip
+    type, new easing) ship with no version bump. `migrateScene` folds the
+    chain of single-step migrations from a scene's `version` up to
+    current; a `version` newer than anything known fails with
+    `SCENITH_E_SCHEMA_UNKNOWN_VERSION`
+    ([ADR 0011](../decisions/0011-error-model-and-shared-package.md)),
+    never guessed at. No migration is ever dropped silently — scenes are
+    long-lived, stored documents ([ADR 0009](../decisions/0009-scene-first.md));
+    dropping one is its own deliberate, documented package-level decision,
+    gated by [P6-06](phase-6-release.md#p6-06--versioning-and-upgrade-policy).
+    Scene `version` and the shared package version stay fully independent
+    axes, confirming [03](../03-architecture.md#cross-cutting-concerns).
+  - [08](../08-scene-schema.md) updated: the "Versioned" design goal and
+    the `migrateScene` API row both link to the ADR.
+  - Writing the actual Zod schemas, migration functions and
+    `migrateScene` is implementation, not part of this ADR — that's
+    P1-03/P1-04/P1-06.
 
 ### P1-02 · ADR: text layout model
 - **Type:** adr · **Size:** S

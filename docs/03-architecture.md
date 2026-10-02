@@ -118,6 +118,6 @@ User or AI edit ─► applyPatch(scene, ops) ─► new scene ─► Player re-
 | **Errors** | Every error has a code (`SCENITH_E_HOLD_TIMEOUT`), a message, a hint, and when relevant a frame number and a scene path (`tracks[1].clips[3]`). |
 | **Host data** | `metadata` fields on scenes, tracks, clips and assets are preserved end to end and never read. |
 | **Logging** | Structured logs (`level`, `scope`, `frame`), verbosity controlled by the CLI. |
-| **Versioning** | All `@scenith-render/*` packages share one version. The scene format has its own `version`, migrated by `migrateScene`. |
+| **Versioning** | All `@scenith-render/*` packages share one version. The scene format has its own `version`, migrated by `migrateScene` (see [ADR 0012](decisions/0012-scene-versioning-and-migration.md)). |
 | **Testing** | Unit tests for math, timeline and schema; visual regression tests that render reference scenes and diff frames against golden images. |
 | **Performance** | Benchmark suite of reference scenes in CI. |

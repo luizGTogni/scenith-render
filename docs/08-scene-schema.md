@@ -14,7 +14,8 @@ the contract with editors and AI agents
    as JSON Schema for tool calls.
 4. **Patchable** — small edits are patch operations addressed by id, not
    whole-document rewrites.
-5. **Versioned** — every scene has a `version`; migrations upgrade old scenes.
+5. **Versioned** — every scene has a `version`; migrations upgrade old
+   scenes (see [ADR 0012](decisions/0012-scene-versioning-and-migration.md)).
 6. **Extensible** — custom clip types plug in through a registry; host
    applications attach their own data through `metadata`.
 
@@ -178,7 +179,7 @@ render. Most users never use it directly.
 |----------|---------|
 | `validateScene(json, registry?)` | `{ ok, scene }` or `{ ok: false, errors[] }` with paths and codes. |
 | `normalizeScene(scene)` | Fills defaults, sorts clips, resolves transitions. |
-| `migrateScene(json)` | Upgrades older `version`s to the current one. |
+| `migrateScene(json)` | Upgrades older `version`s to the current one, one step at a time (see [ADR 0012](decisions/0012-scene-versioning-and-migration.md)). |
 | `applyPatch(scene, ops, registry?)` | Applies patches with `@id` paths, then validates. |
 | `createRegistry(clipTypes)` | Registry of custom clip types (built-ins always included). |
 | `toJsonSchema(registry, options?)` | JSON Schema of the full scene, for LLM tool definitions. |
